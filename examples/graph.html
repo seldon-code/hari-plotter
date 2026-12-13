@@ -5,7 +5,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Graph &mdash; Hari Plotter  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -19,12 +19,12 @@
         <script src="../_static/doctools.js?v=9a2dae69"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script data-token="331500e7c2214c4ca74b6dfb20de8af5" defer="defer" src="https://antics-api.turtletech.us/antics.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Plotter" href="plotter.html" />
     <link rel="prev" title="Examples" href="../examples_page.html" /> 
-  <script defer src="https://antics-api.turtletech.us/antics.js" data-token="331500e7c2214c4ca74b6dfb20de8af5"></script>
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -85,7 +85,7 @@
   <section id="graph">
 <h1>Graph<a class="headerlink" href="#graph" title="Link to this heading"></a></h1>
 <p>Import main classes</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">hari_plotter</span> <span class="kn">import</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">Dynamics</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hari_plotter</span><span class="w"> </span><span class="kn">import</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">Dynamics</span>
 </pre></div>
 </div>
 <p>Create Graph</p>
@@ -93,8 +93,8 @@
 </pre></div>
 </div>
 <p>Get Graph Info</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">H</span><span class="w"> </span><span class="si">= }</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">H</span><span class="o">.</span><span class="n">mean_opinion</span><span class="w"> </span><span class="si">= }</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">H</span><span class="w"> </span><span class="si">= }</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">H</span><span class="o">.</span><span class="n">mean_opinion</span><span class="w"> </span><span class="si">= }</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">HariGraph</span> <span class="nb">object</span> <span class="n">at</span> <span class="mi">126401107202480</span><span class="p">:</span> <span class="mi">20</span> <span class="n">nodes</span><span class="p">,</span> <span class="mi">190</span> <span class="n">edges</span><span class="o">&gt;</span>
@@ -105,24 +105,24 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="o">.</span><span class="n">gatherer</span><span class="o">.</span><span class="n">node_parameters</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;Opinion&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Opinion density&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Cluster size&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Importance&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Neighbor mean opinion&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Inner opinions&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Max opinion&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Min opinion&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Opinion Standard Deviation&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Label&#39;</span><span class="p">,</span>
- <span class="s1">&#39;Type&#39;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">'Opinion'</span><span class="p">,</span>
+ <span class="s1">'Opinion density'</span><span class="p">,</span>
+ <span class="s1">'Cluster size'</span><span class="p">,</span>
+ <span class="s1">'Importance'</span><span class="p">,</span>
+ <span class="s1">'Neighbor mean opinion'</span><span class="p">,</span>
+ <span class="s1">'Inner opinions'</span><span class="p">,</span>
+ <span class="s1">'Max opinion'</span><span class="p">,</span>
+ <span class="s1">'Min opinion'</span><span class="p">,</span>
+ <span class="s1">'Opinion Standard Deviation'</span><span class="p">,</span>
+ <span class="s1">'Label'</span><span class="p">,</span>
+ <span class="s1">'Type'</span><span class="p">]</span>
 </pre></div>
 </div>
 <p>Get the node parameters</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="o">.</span><span class="n">gatherer</span><span class="o">.</span><span class="n">gather</span><span class="p">([</span><span class="s2">&quot;Cluster size&quot;</span><span class="p">,</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">H</span><span class="o">.</span><span class="n">gatherer</span><span class="o">.</span><span class="n">gather</span><span class="p">([</span><span class="s2">"Cluster size"</span><span class="p">,</span> <span class="s2">"Opinion"</span><span class="p">])</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;Nodes&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,),</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">'Nodes'</span><span class="p">:</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,),</span>
   <span class="p">(</span><span class="mi">1</span><span class="p">,),</span>
   <span class="p">(</span><span class="mi">2</span><span class="p">,),</span>
   <span class="p">(</span><span class="mi">3</span><span class="p">,),</span>
@@ -142,8 +142,8 @@
   <span class="p">(</span><span class="mi">17</span><span class="p">,),</span>
   <span class="p">(</span><span class="mi">18</span><span class="p">,),</span>
   <span class="p">(</span><span class="mi">19</span><span class="p">,)],</span>
- <span class="s1">&#39;Cluster size&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
- <span class="s1">&#39;Opinion&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.874213762484462</span><span class="p">,</span>
+ <span class="s1">'Cluster size'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+ <span class="s1">'Opinion'</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.874213762484462</span><span class="p">,</span>
   <span class="mf">1.9797692699253586</span><span class="p">,</span>
   <span class="mf">1.9864728476689875</span><span class="p">,</span>
   <span class="mf">2.0039220965041564</span><span class="p">,</span>
@@ -166,8 +166,8 @@
 </pre></div>
 </div>
 <p>Read the graph from Network</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="n">Graph</span><span class="o">.</span><span class="n">read_network</span><span class="p">(</span><span class="s2">&quot;../tests/network.txt&quot;</span><span class="p">,</span> <span class="s2">&quot;../tests/opinions_0.txt&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">H</span><span class="w"> </span><span class="si">= }</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="n">Graph</span><span class="o">.</span><span class="n">read_network</span><span class="p">(</span><span class="s2">"../tests/network.txt"</span><span class="p">,</span> <span class="s2">"../tests/opinions_0.txt"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">H</span><span class="w"> </span><span class="si">= }</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">H</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">HariGraph</span> <span class="nb">object</span> <span class="n">at</span> <span class="mi">126403507139872</span><span class="p">:</span> <span class="mi">5</span> <span class="n">nodes</span><span class="p">,</span> <span class="mi">6</span> <span class="n">edges</span><span class="o">&gt;</span>
@@ -175,10 +175,10 @@
 </div>
 <p>Read Dynamics from Network</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">HD</span> <span class="o">=</span> <span class="n">Dynamics</span><span class="o">.</span><span class="n">read_network</span><span class="p">(</span>
-    <span class="s2">&quot;../tests/5_ring/network.txt&quot;</span><span class="p">,</span>
-    <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;../tests/5_ring/opinions_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">.txt&quot;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
+    <span class="s2">"../tests/5_ring/network.txt"</span><span class="p">,</span>
+    <span class="p">[</span><span class="sa">f</span><span class="s2">"../tests/5_ring/opinions_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">.txt"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)],</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">HD</span><span class="w"> </span><span class="si">= }</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">HD</span><span class="w"> </span><span class="si">= }</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">HD</span> <span class="o">=</span> <span class="o">&lt;</span><span class="n">hari_plotter</span><span class="o">.</span><span class="n">dynamics</span><span class="o">.</span><span class="n">Dynamics</span> <span class="nb">object</span> <span class="n">at</span> <span class="mh">0x72f60afe00d0</span><span class="o">&gt;</span>

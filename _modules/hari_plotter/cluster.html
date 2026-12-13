@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>hari_plotter.cluster &mdash; Hari Plotter  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
 
   
@@ -18,10 +18,10 @@
         <script src="../../_static/doctools.js?v=9a2dae69"></script>
         <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script data-token="331500e7c2214c4ca74b6dfb20de8af5" defer="defer" src="https://antics-api.turtletech.us/antics.js"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
-  <script defer src="https://antics-api.turtletech.us/antics.js" data-token="331500e7c2214c4ca74b6dfb20de8af5"></script>
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -75,25 +75,25 @@
            <div itemprop="articleBody">
              
   <h1>Source code for hari_plotter.cluster</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">abc</span> <span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
-<span class="kn">from</span> <span class="nn">collections</span> <span class="kn">import</span> <span class="n">defaultdict</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="p">(</span><span class="n">Any</span><span class="p">,</span> <span class="n">Union</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">Any</span><span class="p">,</span> <span class="n">Union</span><span class="p">)</span>
 
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">from</span> <span class="nn">scipy.spatial.distance</span> <span class="kn">import</span> <span class="n">cdist</span>
-<span class="kn">from</span> <span class="nn">sklearn.cluster</span> <span class="kn">import</span> <span class="n">DBSCAN</span><span class="p">,</span> <span class="n">KMeans</span>
-<span class="kn">from</span> <span class="nn">sklearn.metrics</span> <span class="kn">import</span> <span class="n">silhouette_score</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.spatial.distance</span><span class="w"> </span><span class="kn">import</span> <span class="n">cdist</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DBSCAN</span><span class="p">,</span> <span class="n">KMeans</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">silhouette_score</span>
 
-<span class="kn">from</span> <span class="nn">.graph</span> <span class="kn">import</span> <span class="n">Graph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.graph</span><span class="w"> </span><span class="kn">import</span> <span class="n">Graph</span>
 
 
 <div class="viewcode-block" id="Clustering">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering">[docs]</a>
-<span class="k">class</span> <span class="nc">Clustering</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Clustering</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Abstract base class representing a cluster. It provides a template for clustering algorithms.</span>
 
 <span class="sd">    Attributes:</span>
@@ -101,47 +101,47 @@
 <span class="sd">        centroids (np.ndarray): An array of centroids for the clusters.</span>
 <span class="sd">        labels (np.ndarray): An array indicating the label of each data point.</span>
 <span class="sd">        parameters (list[str]): A list of parameter names used for clustering.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_clustering_methods</span> <span class="o">=</span> <span class="p">{}</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">        node_ids (np.ndarray): A numpy array of length N (length of nodes) representing node ids for each data point.</span>
 <span class="sd">        cluster_indexes (np.ndarray): A numpy array of length N (length of nodes) shows what cluster each point from data belongs to</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">G</span> <span class="o">=</span> <span class="n">G</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">cluster_indexes</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">node_ids</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">cluster_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cluster_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cluster_labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_cluster_labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">&#39;Cluster </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">&#39;</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_cluster_labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'Cluster </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">get_number_of_clusters</span><span class="p">())]</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cluster_labels</span>
 
 <div class="viewcode-block" id="Clustering.get_cluster_labels">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.get_cluster_labels">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_cluster_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_cluster_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cluster_labels</span></div>
 
 
     <span class="nd">@cluster_labels</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">cluster_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cluster_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_number_of_clusters</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s1">&#39;Labels number </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span><span class="si">}</span><span class="s1"> is not equal to the number of clusters </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_number_of_clusters</span><span class="p">()</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+                <span class="sa">f</span><span class="s1">'Labels number </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span><span class="si">}</span><span class="s1"> is not equal to the number of clusters </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">get_number_of_clusters</span><span class="p">()</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_cluster_labels</span> <span class="o">=</span> <span class="n">labels</span>
 
 <div class="viewcode-block" id="Clustering.label_to_index">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.label_to_index">[docs]</a>
-    <span class="k">def</span> <span class="nf">label_to_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">label_to_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cluster_labels</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">label</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Clustering.reorder_labels">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.reorder_labels">[docs]</a>
-    <span class="k">def</span> <span class="nf">reorder_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reorder_labels</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
         <span class="n">current_labels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cluster_labels</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_cluster_labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">current_labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">new_order</span><span class="p">]</span></div>
 
@@ -149,11 +149,11 @@
 <div class="viewcode-block" id="Clustering.clustering_method">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.clustering_method">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">clustering_method</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">clustering_name</span><span class="p">):</span>
-        <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">clustering_func</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clustering_method</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">clustering_name</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">clustering_func</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">clustering_name</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_clustering_methods</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;clustering type </span><span class="si">{</span><span class="n">clustering_name</span><span class="si">}</span><span class="s2"> is already defined.&quot;</span><span class="p">)</span>
+                    <span class="sa">f</span><span class="s2">"clustering type </span><span class="si">{</span><span class="n">clustering_name</span><span class="si">}</span><span class="s2"> is already defined."</span><span class="p">)</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">_clustering_methods</span><span class="p">[</span><span class="n">clustering_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">clustering_func</span>
             <span class="k">return</span> <span class="n">clustering_func</span>
         <span class="k">return</span> <span class="n">decorator</span></div>
@@ -163,24 +163,24 @@
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.from_graph">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">&quot;This method must be implemented in subclasses&quot;</span><span class="p">)</span></div>
+            <span class="s2">"This method must be implemented in subclasses"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Clustering.create_clustering">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.create_clustering">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">create_clustering</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">clustering_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;K-Means Clustering&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_clustering</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">clustering_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'K-Means Clustering'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Factory method that creates an instance of a subclass of `Clustering` based on the provided method name</span>
 <span class="sd">        and applies specified scaling functions to the data before clustering.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            clustering_method: The name of the clustering method corresponding to a subclass of `Clustering`.</span>
-<span class="sd">            data: The data to be clustered, structured as a dictionary with the key &#39;data&#39; and value as another</span>
+<span class="sd">            data: The data to be clustered, structured as a dictionary with the key 'data' and value as another</span>
 <span class="sd">                dictionary mapping integers to lists of float values.</span>
-<span class="sd">            scale: An optional dictionary where keys are parameter names and values are functions (&#39;Linear&#39; or &#39;Tanh&#39;)</span>
+<span class="sd">            scale: An optional dictionary where keys are parameter names and values are functions ('Linear' or 'Tanh')</span>
 <span class="sd">                to be applied to the parameter values before clustering. If not provided, no scaling is applied.</span>
 
 <span class="sd">        Returns:</span>
@@ -188,10 +188,10 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If the method name is not recognized (i.e., not found in the `clustering_methods`).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">clustering_method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_clustering_methods</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Clustering method &#39;</span><span class="si">{</span><span class="n">clustering_method</span><span class="si">}</span><span class="s2">&#39; not recognized. &quot;</span>
-                             <span class="sa">f</span><span class="s2">&quot;Available methods: </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">available_clustering_methods</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Clustering method '</span><span class="si">{</span><span class="n">clustering_method</span><span class="si">}</span><span class="s2">' not recognized. "</span>
+                             <span class="sa">f</span><span class="s2">"Available methods: </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">available_clustering_methods</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Get the subclass corresponding to the method name</span>
         <span class="n">method_cls</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_clustering_methods</span><span class="p">[</span><span class="n">clustering_method</span><span class="p">]</span>
@@ -203,24 +203,24 @@
 <div class="viewcode-block" id="Clustering.get_number_of_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.get_number_of_clusters">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Abstract method to get the number of clusters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="Clustering.available_clustering_methods">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.available_clustering_methods">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">available_clustering_methods</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">available_clustering_methods</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_clustering_methods</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="Clustering.get_values">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.get_values">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_values</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the values corresponding to the given parameter(s) for all points in the clusters.</span>
 
 <span class="sd">        Args:</span>
@@ -230,43 +230,43 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            list[np.ndarray]: A list of numpy arrays, where each array corresponds to a cluster</span>
 <span class="sd">                              and contains the values of the specified parameter(s) for each point in that cluster.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="c1"># Single parameter requested</span>
             <span class="n">key</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span><span class="p">]</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">G</span><span class="o">.</span><span class="n">gatherer</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">param</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;Nodes&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">node</span><span class="p">)]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">cluster</span><span class="p">])</span> <span class="k">for</span> <span class="n">cluster</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">labels_nodes_dict</span><span class="p">()]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="n">data</span><span class="p">[</span><span class="s1">'Nodes'</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">node</span><span class="p">)]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">cluster</span><span class="p">])</span> <span class="k">for</span> <span class="n">cluster</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">labels_nodes_dict</span><span class="p">()]</span></div>
 
 
 <div class="viewcode-block" id="Clustering.nodes_by_index">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.nodes_by_index">[docs]</a>
-    <span class="k">def</span> <span class="nf">nodes_by_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nodes_by_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the nodes that are in the cluster with the given label</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">node_ids</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span> <span class="o">==</span> <span class="n">index</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Clustering.nodes_by_label">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.nodes_by_label">[docs]</a>
-    <span class="k">def</span> <span class="nf">nodes_by_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nodes_by_label</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the nodes that are in the cluster with the given label</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes_by_index</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">label_to_index</span><span class="p">(</span><span class="n">label</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Clustering.labels_nodes_dict">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.labels_nodes_dict">[docs]</a>
-    <span class="k">def</span> <span class="nf">labels_nodes_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">labels_nodes_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]:</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">cluster_label</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes_by_label</span><span class="p">(</span><span class="n">cluster_label</span><span class="p">)</span> <span class="k">for</span> <span class="n">cluster_label</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cluster_labels</span><span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="Clustering.nodes_labels_dict">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.nodes_labels_dict">[docs]</a>
-    <span class="k">def</span> <span class="nf">nodes_labels_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nodes_labels_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">ln_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">labels_nodes_dict</span><span class="p">()</span>
 
         <span class="k">return</span> <span class="p">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">node</span><span class="p">):</span> <span class="n">label</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">nodes</span> <span class="ow">in</span> <span class="n">ln_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">nodes</span><span class="p">}</span></div>
@@ -274,7 +274,7 @@
 
 <div class="viewcode-block" id="Clustering.nodes_labels_default_dict">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.Clustering.nodes_labels_default_dict">[docs]</a>
-    <span class="k">def</span> <span class="nf">nodes_labels_default_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">nodes_labels_default_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">nodes_labels_dict</span><span class="p">())</span></div>
 </div>
 
@@ -282,14 +282,14 @@
 
 <div class="viewcode-block" id="ParameterBasedClustering">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering">[docs]</a>
-<span class="k">class</span> <span class="nc">ParameterBasedClustering</span><span class="p">(</span><span class="n">Clustering</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParameterBasedClustering</span><span class="p">(</span><span class="n">Clustering</span><span class="p">):</span>
     <span class="n">scale_funcs</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s1">&#39;Linear&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;direct&#39;</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">&#39;inverse&#39;</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">},</span>
-        <span class="s1">&#39;Tanh&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;direct&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">,</span> <span class="s1">&#39;inverse&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arctanh</span><span class="p">}</span>
+        <span class="s1">'Linear'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'direct'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span> <span class="s1">'inverse'</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">},</span>
+        <span class="s1">'Tanh'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'direct'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">tanh</span><span class="p">,</span> <span class="s1">'inverse'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arctanh</span><span class="p">}</span>
     <span class="p">}</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initializes the Cluster object with cluster data.</span>
 
 <span class="sd">        Args:</span>
@@ -299,7 +299,7 @@
 <span class="sd">                                    or features used in clustering. These names correspond to the </span>
 <span class="sd">                                    dimensions/features in the data points. </span>
 <span class="sd">            scales (list[str]): A list of strings representing the names of the scales used for clustering. More in scale_funcs</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="o">=</span><span class="n">cluster_indexes</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="n">node_ids</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">parameters</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">scales</span>
@@ -307,11 +307,11 @@
 
 <div class="viewcode-block" id="ParameterBasedClustering.centroids">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.centroids">[docs]</a>
-    <span class="k">def</span> <span class="nf">centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">keep_scale</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">keep_scale</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
         <span class="n">centroids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unscaled_centroids</span><span class="p">()</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">keep_scale</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scales</span><span class="p">):</span>
-                <span class="n">centroids</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">&#39;inverse&#39;</span><span class="p">](</span>
+                <span class="n">centroids</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">'inverse'</span><span class="p">](</span>
                     <span class="n">centroids</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">centroids</span></div>
 
@@ -319,40 +319,40 @@
 <div class="viewcode-block" id="ParameterBasedClustering.unscaled_centroids">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.unscaled_centroids">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        A numpy array representing the centroids of the clusters.</span>
 <span class="sd">        Each row in this array corresponds to a centroid.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-            <span class="s2">&quot;This method must be implemented in subclasses&quot;</span><span class="p">)</span></div>
+            <span class="s2">"This method must be implemented in subclasses"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ParameterBasedClustering.predict_cluster">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.predict_cluster">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_point</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_point</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Abstract method to predict the cluster for a new data point.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="ParameterBasedClustering.degree_of_membership">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.degree_of_membership">[docs]</a>
-    <span class="k">def</span> <span class="nf">degree_of_membership</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_point</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Predicts the &#39;probability&#39; of belonging to each cluster for a new data point.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">degree_of_membership</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_point</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Predicts the 'probability' of belonging to each cluster for a new data point.</span>
 
 <span class="sd">        If the clustering method does not provide probabilities, this method</span>
 <span class="sd">        will return a list with a 1 at the index of the assigned cluster and 0s elsewhere.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            data_point: The new data point&#39;s parameter values as a list of floats.</span>
+<span class="sd">            data_point: The new data point's parameter values as a list of floats.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[float]: A list of zeros and one one, indicating the cluster assignment.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">nearest_cluster_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">predict_cluster</span><span class="p">(</span><span class="n">data_point</span><span class="p">)</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">nearest_cluster_index</span> <span class="o">==</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_number_of_clusters</span><span class="p">())]</span></div>
 
@@ -360,18 +360,18 @@
 <div class="viewcode-block" id="ParameterBasedClustering.reorder_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.reorder_clusters">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span> <span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Abstract method to reorder clusters based on a new order.</span>
 <span class="sd">        Assumes that the new_order list contains the indices of the clusters in their new order.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="ParameterBasedClustering.get_indices_from_parameters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.get_indices_from_parameters">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_indices_from_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_indices_from_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the indices corresponding to the given parameter(s).</span>
 
 <span class="sd">        Args:</span>
@@ -380,7 +380,7 @@
 <span class="sd">        Returns:</span>
 <span class="sd">            Union[int, list[int]]: The index or list of indices corresponding to the given parameter(s).</span>
 <span class="sd">            Returns None if parameter is not present</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">params</span><span class="p">)</span> <span class="k">if</span> <span class="n">params</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="k">else</span><span class="p">:</span>
@@ -389,8 +389,8 @@
 
 <div class="viewcode-block" id="ParameterBasedClustering.get_parameters_from_indices">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.get_parameters_from_indices">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_parameters_from_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_parameters_from_indices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">indices</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the parameter names corresponding to the given index/indices.</span>
 
 <span class="sd">        Args:</span>
@@ -398,7 +398,7 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            Union[str, list[str]]: The parameter name or list of parameter names corresponding to the given index/indices.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">[</span><span class="n">indices</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
@@ -407,10 +407,10 @@
 
 <div class="viewcode-block" id="ParameterBasedClustering.prepare_data_point_for_prediction">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ParameterBasedClustering.prepare_data_point_for_prediction">[docs]</a>
-    <span class="k">def</span> <span class="nf">prepare_data_point_for_prediction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">,</span> <span class="n">parameters</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">prepare_data_point_for_prediction</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">,</span> <span class="n">parameters</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">set</span><span class="p">(</span><span class="n">parameters</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;The provided parameters must include all parameters used for clustering.&quot;</span><span class="p">)</span>
+                <span class="s2">"The provided parameters must include all parameters used for clustering."</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">data_points</span><span class="p">[:,</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">get_indices_from_parameters</span><span class="p">(</span><span class="n">param</span><span class="p">)</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">parameters</span> <span class="k">if</span> <span class="n">param</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">]]</span></div>
 </div>
@@ -419,11 +419,11 @@
 
 <div class="viewcode-block" id="ValueIntervalsClustering">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering">[docs]</a>
-<span class="nd">@Clustering</span><span class="o">.</span><span class="n">clustering_method</span><span class="p">(</span><span class="s2">&quot;Interval Clustering&quot;</span><span class="p">)</span>
-<span class="k">class</span> <span class="nc">ValueIntervalsClustering</span><span class="p">(</span><span class="n">ParameterBasedClustering</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Value Intervals clustering representation, extending the generic Clustering class.&quot;&quot;&quot;</span>
+<span class="nd">@Clustering</span><span class="o">.</span><span class="n">clustering_method</span><span class="p">(</span><span class="s2">"Interval Clustering"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ValueIntervalsClustering</span><span class="p">(</span><span class="n">ParameterBasedClustering</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Value Intervals clustering representation, extending the generic Clustering class."""</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameter_boundaries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameter_boundaries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
                          <span class="n">scales</span><span class="o">=</span><span class="n">scales</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="o">=</span><span class="n">cluster_indexes</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parameter_boundaries</span> <span class="o">=</span> <span class="n">parameter_boundaries</span>
@@ -433,20 +433,20 @@
 
 <div class="viewcode-block" id="ValueIntervalsClustering.get_number_of_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.get_number_of_clusters">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_clusters</span>  <span class="c1"># Assuming self.n_clusters tracks the number of clusters</span></div>
 
 
-    <span class="k">def</span> <span class="nf">find_cluster_indices_on_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_cluster_indices_on_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Determines the indices of the clusters a point belongs to based on parameter boundaries.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">        - point: The data point&#39;s parameter values as a numpy array.</span>
+<span class="sd">        - point: The data point's parameter values as a numpy array.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">        - np.ndarray: An array of the indices of the clusters the point belongs to.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">cluster_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameter_boundaries</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">boundaries</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameter_boundaries</span><span class="p">):</span>
             <span class="n">cluster_indices</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">boundaries</span><span class="p">))</span>
@@ -455,8 +455,8 @@
 <div class="viewcode-block" id="ValueIntervalsClustering.from_graph">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.from_graph">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">parameter_boundaries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">clustering_parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scale</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;ValueIntervalsClustering&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">parameter_boundaries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span> <span class="n">clustering_parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scale</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'ValueIntervalsClustering'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates an instance of valueIntervalsClustering from a HariGraph.</span>
 
 <span class="sd">        Args:</span>
@@ -470,38 +470,38 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If the number of clustering_parameters does not match the number of parameter boundaries.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">clustering_parameters</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_boundaries</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;The number of clustering_parameters must match the number of parameter boundaries.&quot;</span><span class="p">)</span>
+                <span class="s2">"The number of clustering_parameters must match the number of parameter boundaries."</span><span class="p">)</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">gatherer</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">clustering_parameters</span><span class="p">)</span>
 
         <span class="c1"># Validate and process scale argument</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="s1">&#39;Linear&#39;</span><span class="p">)</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="s1">'Linear'</span><span class="p">)</span>
                      <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">clustering_parameters</span><span class="p">]</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">clustering_parameters</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Length mismatch in scale list&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Length mismatch in scale list'</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">scale</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Linear&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">clustering_parameters</span><span class="p">)</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Linear'</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">clustering_parameters</span><span class="p">)</span>
 
         <span class="c1"># Prepare data array</span>
         <span class="n">data_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="n">param</span><span class="p">]</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">clustering_parameters</span> <span class="k">if</span> <span class="n">param</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;Time&#39;</span><span class="p">,</span> <span class="s1">&#39;Nodes&#39;</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+            <span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="n">param</span><span class="p">]</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">clustering_parameters</span> <span class="k">if</span> <span class="n">param</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'Time'</span><span class="p">,</span> <span class="s1">'Nodes'</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
 
         <span class="c1"># Remove NaN values</span>
         <span class="n">valid_indices</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">data_array</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
         <span class="n">data_array</span> <span class="o">=</span> <span class="n">data_array</span><span class="p">[</span><span class="n">valid_indices</span><span class="p">]</span>
-        <span class="n">node_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;Nodes&#39;</span><span class="p">])[</span><span class="n">valid_indices</span><span class="p">]</span>
+        <span class="n">node_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'Nodes'</span><span class="p">])[</span><span class="n">valid_indices</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">data_array</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;No data points remain after removing NaN values.&quot;</span><span class="p">)</span>
+                <span class="s2">"No data points remain after removing NaN values."</span><span class="p">)</span>
 
         <span class="c1"># Apply scaling to the clustering_parameters</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scale</span><span class="p">):</span>
-            <span class="n">data_array</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">&#39;direct&#39;</span><span class="p">](</span><span class="n">data_array</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
+            <span class="n">data_array</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">'direct'</span><span class="p">](</span><span class="n">data_array</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
 
         <span class="c1"># Initialize the clustering</span>
         <span class="n">clustering</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">data_array</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">clustering_parameters</span><span class="p">,</span>
@@ -512,10 +512,10 @@
 
 <div class="viewcode-block" id="ValueIntervalsClustering.recluster">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.recluster">[docs]</a>
-    <span class="k">def</span> <span class="nf">recluster</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">recluster</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Recalculates the cluster indices for each data point based on the current parameter boundaries.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># Iterate over each data point</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_indices_mapping</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_clusters</span> <span class="o">=</span> <span class="mi">0</span>
@@ -536,32 +536,32 @@
 
 <div class="viewcode-block" id="ValueIntervalsClustering.reorder_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.reorder_clusters">[docs]</a>
-    <span class="k">def</span> <span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
         <span class="c1"># Implement the logic to reorder the clusters</span>
         <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="ValueIntervalsClustering.unscaled_centroids">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.unscaled_centroids">[docs]</a>
-    <span class="k">def</span> <span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span> <span class="o">==</span> <span class="n">i</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_clusters</span><span class="p">)])</span></div>
 
 
 <div class="viewcode-block" id="ValueIntervalsClustering.predict_cluster">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.predict_cluster">[docs]</a>
-    <span class="k">def</span> <span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">points_scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">points_scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Predicts the cluster indices to which new data points belong based on the centroids.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            data_points: The new data points&#39; parameter values as a numpy array.</span>
+<span class="sd">            data_points: The new data points' parameter values as a numpy array.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray: An array of indices of the closest cluster centroid to each data point.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If the dimensionality of the data points does not match that of the centroids.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">data_points</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepare_data_point_for_prediction</span><span class="p">(</span>
@@ -570,12 +570,12 @@
         <span class="c1"># Check if the data points are of the correct dimension</span>
         <span class="k">if</span> <span class="n">data_points</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Data points dimensionality does not match number of parameters&quot;</span><span class="p">)</span>
+                <span class="s2">"Data points dimensionality does not match number of parameters"</span><span class="p">)</span>
         <span class="n">scaled_points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data_points</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">points_scaled</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scales</span><span class="p">):</span>
-                <span class="n">scaled_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">&#39;direct&#39;</span><span class="p">](</span>
+                <span class="n">scaled_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">'direct'</span><span class="p">](</span>
                     <span class="n">scaled_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
 
         <span class="n">cluster_indexes</span> <span class="o">=</span> <span class="p">[]</span>
@@ -589,16 +589,16 @@
 
 <div class="viewcode-block" id="ValueIntervalsClustering.find_cluster_indices_on_grid">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.find_cluster_indices_on_grid">[docs]</a>
-    <span class="k">def</span> <span class="nf">find_cluster_indices_on_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_cluster_indices_on_grid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Determines the indices of the clusters a point belongs to based on parameter boundaries.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">        - point: The data point&#39;s parameter values as a numpy array.</span>
+<span class="sd">        - point: The data point's parameter values as a numpy array.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">        - np.ndarray: An array of the indices of the clusters the point belongs to.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">cluster_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameter_boundaries</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">boundaries</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameter_boundaries</span><span class="p">):</span>
             <span class="n">cluster_indices</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">point</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">boundaries</span><span class="p">))</span>
@@ -607,16 +607,16 @@
 
 <div class="viewcode-block" id="ValueIntervalsClustering.find_cluster_index">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.ValueIntervalsClustering.find_cluster_index">[docs]</a>
-    <span class="k">def</span> <span class="nf">find_cluster_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_cluster_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="kc">None</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Identifies the cluster index for a given point based on the parameter boundaries.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">        - point: The data point&#39;s parameter values as a numpy array.</span>
+<span class="sd">        - point: The data point's parameter values as a numpy array.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">        - int or None: The cluster index if the cell is a cluster, otherwise None.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">cluster_indices</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">find_cluster_indices_on_grid</span><span class="p">(</span><span class="n">point</span><span class="p">))</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_indices_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cluster_indices</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
 </div>
@@ -625,48 +625,48 @@
 
 <div class="viewcode-block" id="KMeansClustering">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering">[docs]</a>
-<span class="nd">@Clustering</span><span class="o">.</span><span class="n">clustering_method</span><span class="p">(</span><span class="s2">&quot;K-Means Clustering&quot;</span><span class="p">)</span>
-<span class="k">class</span> <span class="nc">KMeansClustering</span><span class="p">(</span><span class="n">ParameterBasedClustering</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A KMeans clustering representation, extending the generic Clustering class.&quot;&quot;&quot;</span>
+<span class="nd">@Clustering</span><span class="o">.</span><span class="n">clustering_method</span><span class="p">(</span><span class="s2">"K-Means Clustering"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">KMeansClustering</span><span class="p">(</span><span class="n">ParameterBasedClustering</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A KMeans clustering representation, extending the generic Clustering class."""</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
                          <span class="n">scales</span><span class="o">=</span><span class="n">scales</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="o">=</span><span class="n">cluster_indexes</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
 
 <div class="viewcode-block" id="KMeansClustering.unscaled_centroids">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.unscaled_centroids">[docs]</a>
-    <span class="k">def</span> <span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_centroids</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="KMeansClustering.get_number_of_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.get_number_of_clusters">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the number of clusters.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">        - int : The number of clusters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_centroids</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="KMeansClustering.predict_cluster">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.predict_cluster">[docs]</a>
-    <span class="k">def</span> <span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">points_scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">points_scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Predicts the cluster indices to which new data points belong based on the centroids.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            data_points: The new data points&#39; parameter values as a numpy array.</span>
+<span class="sd">            data_points: The new data points' parameter values as a numpy array.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            np.ndarray: An array of indices of the closest cluster centroid to each data point.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If the dimensionality of the data points does not match that of the centroids.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">data_points</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepare_data_point_for_prediction</span><span class="p">(</span>
@@ -676,16 +676,16 @@
         <span class="n">centroids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_centroids</span>
         <span class="k">if</span> <span class="n">data_points</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">centroids</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Data points dimensionality does not match number of features in centroids.&quot;</span><span class="p">)</span>
+                <span class="s2">"Data points dimensionality does not match number of features in centroids."</span><span class="p">)</span>
         <span class="n">scaled_points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data_points</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">points_scaled</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scales</span><span class="p">):</span>
-                <span class="n">scaled_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">&#39;direct&#39;</span><span class="p">](</span>
+                <span class="n">scaled_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">'direct'</span><span class="p">](</span>
                     <span class="n">scaled_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
 
         <span class="c1"># Calculate the distance from each point to each centroid</span>
-        <span class="n">distances</span> <span class="o">=</span> <span class="n">cdist</span><span class="p">(</span><span class="n">scaled_points</span><span class="p">,</span> <span class="n">centroids</span><span class="p">,</span> <span class="s1">&#39;euclidean&#39;</span><span class="p">)</span>
+        <span class="n">distances</span> <span class="o">=</span> <span class="n">cdist</span><span class="p">(</span><span class="n">scaled_points</span><span class="p">,</span> <span class="n">centroids</span><span class="p">,</span> <span class="s1">'euclidean'</span><span class="p">)</span>
 
         <span class="c1"># Find the indices of the nearest centroid for each data point</span>
         <span class="n">nearest_centroid_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">distances</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -694,9 +694,9 @@
 
 <div class="viewcode-block" id="KMeansClustering.recluster">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.recluster">[docs]</a>
-    <span class="k">def</span> <span class="nf">recluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">):</span>
-        <span class="n">kmeans</span> <span class="o">=</span> <span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s1">&#39;k-means++&#39;</span><span class="p">,</span>
-                        <span class="n">n_init</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">recluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">):</span>
+        <span class="n">kmeans</span> <span class="o">=</span> <span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s1">'k-means++'</span><span class="p">,</span>
+                        <span class="n">n_init</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
         <span class="n">kmeans</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_centroids</span> <span class="o">=</span> <span class="n">kmeans</span><span class="o">.</span><span class="n">cluster_centers_</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span> <span class="o">=</span> <span class="n">kmeans</span><span class="o">.</span><span class="n">labels_</span></div>
@@ -704,8 +704,8 @@
 
 <div class="viewcode-block" id="KMeansClustering.reorder_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.reorder_clusters">[docs]</a>
-    <span class="k">def</span> <span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Reorders clusters and associated information based on a new order.</span>
 
 <span class="sd">        Args:</span>
@@ -713,10 +713,10 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If new_order does not contain all existing cluster indices.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">new_order</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">set</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">centroids</span><span class="p">))):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;New order must contain all existing cluster indices.&quot;</span><span class="p">)</span>
+                <span class="s2">"New order must contain all existing cluster indices."</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">centroids</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">centroids</span><span class="p">[</span><span class="n">new_order</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">clusters</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">clusters</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">new_order</span><span class="p">]</span>
@@ -728,8 +728,8 @@
 
 <div class="viewcode-block" id="KMeansClustering.calculate_wcss">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.calculate_wcss">[docs]</a>
-    <span class="k">def</span> <span class="nf">calculate_wcss</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_wcss</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Calculate the within-cluster sum of squares (WCSS) for different numbers of clusters.</span>
 
 <span class="sd">        Args:</span>
@@ -737,11 +737,11 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[float]: A list of WCSS values for each number of clusters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">wcss</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_clusters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">kmeans</span> <span class="o">=</span> <span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s1">&#39;k-means++&#39;</span><span class="p">,</span>
-                            <span class="n">n_init</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+            <span class="n">kmeans</span> <span class="o">=</span> <span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s1">'k-means++'</span><span class="p">,</span>
+                            <span class="n">n_init</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
             <span class="n">kmeans</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
             <span class="n">wcss</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kmeans</span><span class="o">.</span><span class="n">inertia_</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">wcss</span></div>
@@ -749,25 +749,25 @@
 
 <div class="viewcode-block" id="KMeansClustering.plot_elbow_method">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.plot_elbow_method">[docs]</a>
-    <span class="k">def</span> <span class="nf">plot_elbow_method</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_elbow_method</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Plot the WCSS values to use the Elbow method for determining the optimal number of clusters.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            max_clusters: The maximum number of clusters to consider.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">wcss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_wcss</span><span class="p">(</span><span class="n">max_clusters</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_clusters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">wcss</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Number of Clusters&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;WCSS&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Elbow Method&#39;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_clusters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">wcss</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Number of Clusters'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'WCSS'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Elbow Method'</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="KMeansClustering.calculate_silhouette_scores">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.calculate_silhouette_scores">[docs]</a>
-    <span class="k">def</span> <span class="nf">calculate_silhouette_scores</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">calculate_silhouette_scores</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Calculate the silhouette scores for different numbers of clusters.</span>
 
 <span class="sd">        Args:</span>
@@ -775,11 +775,11 @@
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list[float]: A list of silhouette scores for each number of clusters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">silhouette_scores</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_clusters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>  <span class="c1"># Silhouette score is undefined for 1 cluster</span>
-            <span class="n">kmeans</span> <span class="o">=</span> <span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s1">&#39;k-means++&#39;</span><span class="p">,</span>
-                            <span class="n">n_init</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+            <span class="n">kmeans</span> <span class="o">=</span> <span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s1">'k-means++'</span><span class="p">,</span>
+                            <span class="n">n_init</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
             <span class="n">kmeans</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
             <span class="n">score</span> <span class="o">=</span> <span class="n">silhouette_score</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">kmeans</span><span class="o">.</span><span class="n">labels_</span><span class="p">)</span>
             <span class="n">silhouette_scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">score</span><span class="p">)</span>
@@ -788,48 +788,48 @@
 
 <div class="viewcode-block" id="KMeansClustering.plot_silhouette_scores">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.plot_silhouette_scores">[docs]</a>
-    <span class="k">def</span> <span class="nf">plot_silhouette_scores</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">plot_silhouette_scores</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Plot the silhouette scores to help determine the optimal number of clusters.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            max_clusters: The maximum number of clusters to consider.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_silhouette_scores</span><span class="p">(</span><span class="n">max_clusters</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_clusters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">scores</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Number of Clusters&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Silhouette Score&#39;</span><span class="p">)</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Silhouette Score Method&#39;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_clusters</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">scores</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Number of Clusters'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Silhouette Score'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Silhouette Score Method'</span><span class="p">)</span>
         <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="KMeansClustering.optimal_number_of_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.optimal_number_of_clusters">[docs]</a>
-    <span class="k">def</span> <span class="nf">optimal_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;silhouette&#39;</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">optimal_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'silhouette'</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Determine the optimal number of clusters using the specified method.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            method: The method to use (&#39;elbow&#39; or &#39;silhouette&#39;).</span>
+<span class="sd">            method: The method to use ('elbow' or 'silhouette').</span>
 <span class="sd">            max_clusters: The maximum number of clusters to consider.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            int: The optimal number of clusters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;elbow&#39;</span><span class="p">:</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'elbow'</span><span class="p">:</span>
             <span class="n">wcss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_wcss</span><span class="p">(</span><span class="n">max_clusters</span><span class="p">)</span>
-            <span class="c1"># Find the &quot;elbow&quot; point where the WCSS decreases at a slower rate</span>
-            <span class="c1"># A more advanced implementation could use the &quot;knee point&quot; detection algorithm</span>
+            <span class="c1"># Find the "elbow" point where the WCSS decreases at a slower rate</span>
+            <span class="c1"># A more advanced implementation could use the "knee point" detection algorithm</span>
             <span class="n">diffs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">wcss</span><span class="p">)</span>
             <span class="n">second_diffs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">diffs</span><span class="p">)</span>
             <span class="c1"># Adding 2 because np.diff reduces the array length by 1 each time</span>
             <span class="n">optimal_clusters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">second_diffs</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span>
-        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;silhouette&#39;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">'silhouette'</span><span class="p">:</span>
             <span class="n">scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">calculate_silhouette_scores</span><span class="p">(</span><span class="n">max_clusters</span><span class="p">)</span>
             <span class="c1"># Adding 2 because silhouette score calculation starts at 2 clusters</span>
             <span class="n">optimal_clusters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unknown method. Use &#39;elbow&#39; or &#39;silhouette&#39;.&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown method. Use 'elbow' or 'silhouette'."</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">optimal_clusters</span></div>
 
@@ -837,8 +837,8 @@
 <div class="viewcode-block" id="KMeansClustering.from_graph">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.KMeansClustering.from_graph">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">clustering_parameters</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">scale</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;silhouette&#39;</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">clustering_parameters</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">scale</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'silhouette'</span><span class="p">,</span> <span class="n">max_clusters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates an instance of KMeansClustering from a structured data dictionary,</span>
 <span class="sd">        applying specified scaling to each parameter if needed.</span>
 
@@ -846,10 +846,10 @@
 <span class="sd">            G: HariGraph.</span>
 <span class="sd">            clustering_parameters: list of clustering parameters</span>
 <span class="sd">            scale: An optional dictionary where keys are parameter names and </span>
-<span class="sd">                values are functions (&#39;Linear&#39; or &#39;Tanh&#39;) to be applied to </span>
+<span class="sd">                values are functions ('Linear' or 'Tanh') to be applied to </span>
 <span class="sd">                the parameter values before clustering.</span>
 <span class="sd">            n_clusters: The number of clusters to form. If -1, the optimal number of clusters will be determined.</span>
-<span class="sd">            method: The method to use for determining the optimal number of clusters (&#39;elbow&#39; or &#39;silhouette&#39;).</span>
+<span class="sd">            method: The method to use for determining the optimal number of clusters ('elbow' or 'silhouette').</span>
 <span class="sd">            max_clusters: The maximum number of clusters to consider.</span>
 
 <span class="sd">        Returns:</span>
@@ -859,26 +859,26 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If no data points remain after removing NaN values or if</span>
 <span class="sd">                        an unknown scaling function is specified.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">gatherer</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">clustering_parameters</span><span class="p">)</span>
 
         <span class="c1"># Extract nodes and parameter names</span>
-        <span class="n">nodes</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;Nodes&#39;</span><span class="p">]</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'Nodes'</span><span class="p">]</span>
         <span class="n">parameter_names</span> <span class="o">=</span> <span class="n">clustering_parameters</span> <span class="k">if</span> <span class="n">clustering_parameters</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span>
-            <span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s1">&#39;Nodes&#39;</span><span class="p">]</span>
+            <span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s1">'Nodes'</span><span class="p">]</span>
 
         <span class="c1"># Validate and process scale argument</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="s1">&#39;Linear&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">parameter_names</span><span class="p">]</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="s1">'Linear'</span><span class="p">)</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">parameter_names</span><span class="p">]</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_names</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Length mismatch in scale list&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Length mismatch in scale list'</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">scale</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Linear&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_names</span><span class="p">)</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Linear'</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_names</span><span class="p">)</span>
 
         <span class="c1"># Prepare data array</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">data</span><span class="p">[</span><span class="n">param</span><span class="p">]</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">parameter_names</span> <span class="k">if</span> <span class="n">parameter_names</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span>
-                        <span class="s1">&#39;Time&#39;</span><span class="p">,</span> <span class="s1">&#39;Nodes&#39;</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+                        <span class="s1">'Time'</span><span class="p">,</span> <span class="s1">'Nodes'</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
 
         <span class="c1"># Remove NaN values</span>
         <span class="n">valid_indices</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -887,11 +887,11 @@
 
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;No data points remain after removing NaN values.&quot;</span><span class="p">)</span>
+                <span class="s2">"No data points remain after removing NaN values."</span><span class="p">)</span>
 
         <span class="c1"># Apply scaling to the parameters</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scale</span><span class="p">):</span>
-            <span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">&#39;direct&#39;</span><span class="p">](</span><span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
+            <span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">'direct'</span><span class="p">](</span><span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
 
         <span class="c1"># Determine the number of clusters if not provided</span>
         <span class="k">if</span> <span class="n">n_clusters</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
@@ -912,32 +912,32 @@
 
 <div class="viewcode-block" id="DBSCANClustering">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.DBSCANClustering">[docs]</a>
-<span class="nd">@Clustering</span><span class="o">.</span><span class="n">clustering_method</span><span class="p">(</span><span class="s2">&quot;DBSCAN Clustering&quot;</span><span class="p">)</span>
-<span class="k">class</span> <span class="nc">DBSCANClustering</span><span class="p">(</span><span class="n">ParameterBasedClustering</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A DBSCAN clustering representation, extending the generic Clustering class.&quot;&quot;&quot;</span>
+<span class="nd">@Clustering</span><span class="o">.</span><span class="n">clustering_method</span><span class="p">(</span><span class="s2">"DBSCAN Clustering"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">DBSCANClustering</span><span class="p">(</span><span class="n">ParameterBasedClustering</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A DBSCAN clustering representation, extending the generic Clustering class."""</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">node_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">scales</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">cluster_indexes</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameters</span><span class="p">,</span>
                          <span class="n">scales</span><span class="o">=</span><span class="n">scales</span><span class="p">,</span> <span class="n">cluster_indexes</span><span class="o">=</span><span class="n">cluster_indexes</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
 
 <div class="viewcode-block" id="DBSCANClustering.get_number_of_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.DBSCANClustering.get_number_of_clusters">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_number_of_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the number of clusters.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">        - int : The number of clusters (excluding noise points).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span><span class="p">))</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span> <span class="k">else</span> <span class="mi">0</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="DBSCANClustering.from_graph">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.DBSCANClustering.from_graph">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">clustering_parameters</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">scale</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">min_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_graph</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">G</span><span class="p">:</span> <span class="n">Graph</span><span class="p">,</span> <span class="n">clustering_parameters</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="n">scale</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">min_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Clustering</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates an instance of DBSCANClustering from a structured data dictionary,</span>
 <span class="sd">        applying specified scaling to each parameter if needed.</span>
 
@@ -945,7 +945,7 @@
 <span class="sd">            G: HariGraph.</span>
 <span class="sd">            clustering_parameters: list of clustering parameters</span>
 <span class="sd">            scale: An optional dictionary where keys are parameter names and </span>
-<span class="sd">                values are functions (&#39;Linear&#39; or &#39;Tanh&#39;) to be applied to </span>
+<span class="sd">                values are functions ('Linear' or 'Tanh') to be applied to </span>
 <span class="sd">                the parameter values before clustering.</span>
 <span class="sd">            eps: The maximum distance between two samples for them to be considered as in the same neighborhood.</span>
 <span class="sd">            min_samples: The number of samples in a neighborhood for a point to be considered as a core point.</span>
@@ -956,26 +956,26 @@
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If no data points remain after removing NaN values or if</span>
 <span class="sd">                        an unknown scaling function is specified.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">gatherer</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">clustering_parameters</span><span class="p">)</span>
 
         <span class="c1"># Extract nodes and parameter names</span>
-        <span class="n">nodes</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;Nodes&#39;</span><span class="p">]</span>
+        <span class="n">nodes</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s1">'Nodes'</span><span class="p">]</span>
         <span class="n">parameter_names</span> <span class="o">=</span> <span class="n">clustering_parameters</span> <span class="k">if</span> <span class="n">clustering_parameters</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span>
-            <span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s1">&#39;Nodes&#39;</span><span class="p">]</span>
+            <span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="s1">'Nodes'</span><span class="p">]</span>
 
         <span class="c1"># Validate and process scale argument</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="s1">&#39;Linear&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">parameter_names</span><span class="p">]</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="n">scale</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="s1">'Linear'</span><span class="p">)</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">parameter_names</span><span class="p">]</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">scale</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_names</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Length mismatch in scale list&#39;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Length mismatch in scale list'</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">scale</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Linear&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_names</span><span class="p">)</span>
+            <span class="n">scale</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Linear'</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">parameter_names</span><span class="p">)</span>
 
         <span class="c1"># Prepare data array</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">data</span><span class="p">[</span><span class="n">param</span><span class="p">]</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">parameter_names</span> <span class="k">if</span> <span class="n">param</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span>
-                        <span class="s1">&#39;Time&#39;</span><span class="p">,</span> <span class="s1">&#39;Nodes&#39;</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+                        <span class="s1">'Time'</span><span class="p">,</span> <span class="s1">'Nodes'</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
 
         <span class="c1"># Remove NaN values</span>
         <span class="n">valid_indices</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
@@ -984,11 +984,11 @@
 
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;No data points remain after removing NaN values.&quot;</span><span class="p">)</span>
+                <span class="s2">"No data points remain after removing NaN values."</span><span class="p">)</span>
 
         <span class="c1"># Apply scaling to the parameters</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">scale</span><span class="p">):</span>
-            <span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">&#39;direct&#39;</span><span class="p">](</span><span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
+            <span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">'direct'</span><span class="p">](</span><span class="n">data</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
 
         <span class="c1"># Perform clustering</span>
         <span class="n">clustering</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">G</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">node_ids</span><span class="o">=</span><span class="n">node_ids</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="n">parameter_names</span><span class="p">,</span>
@@ -1000,7 +1000,7 @@
 
 <div class="viewcode-block" id="DBSCANClustering.recluster">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.DBSCANClustering.recluster">[docs]</a>
-    <span class="k">def</span> <span class="nf">recluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">min_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">recluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">eps</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">min_samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
         <span class="n">dbscan</span> <span class="o">=</span> <span class="n">DBSCAN</span><span class="p">(</span><span class="n">eps</span><span class="o">=</span><span class="n">eps</span><span class="p">,</span> <span class="n">min_samples</span><span class="o">=</span><span class="n">min_samples</span><span class="p">)</span>
         <span class="n">dbscan</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span> <span class="o">=</span> <span class="n">dbscan</span><span class="o">.</span><span class="n">labels_</span></div>
@@ -1008,13 +1008,13 @@
 
 <div class="viewcode-block" id="DBSCANClustering.unscaled_centroids">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.DBSCANClustering.unscaled_centroids">[docs]</a>
-    <span class="k">def</span> <span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">unscaled_centroids</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Calculate centroids for the clusters, excluding noise points.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">        - np.ndarray: The centroids of the clusters.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">unique_labels</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span><span class="p">)</span>
         <span class="n">unique_labels</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Remove noise label</span>
         <span class="n">centroids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span> <span class="o">==</span> <span class="n">label</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -1024,12 +1024,12 @@
 
 <div class="viewcode-block" id="DBSCANClustering.predict_cluster">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.DBSCANClustering.predict_cluster">[docs]</a>
-    <span class="k">def</span> <span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">points_scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict_cluster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">points_scaled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">parameters</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Predicts the cluster indices to which new data points belong based on the clusters formed.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            data_points: The new data points&#39; parameter values as a numpy array.</span>
+<span class="sd">            data_points: The new data points' parameter values as a numpy array.</span>
 <span class="sd">            points_scaled: A boolean indicating whether the data points are already scaled.</span>
 
 <span class="sd">        Returns:</span>
@@ -1037,7 +1037,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If the dimensionality of the data points does not match that of the original data.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="n">parameters</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">data_points</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">prepare_data_point_for_prediction</span><span class="p">(</span>
@@ -1046,13 +1046,13 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">points_scaled</span><span class="p">:</span>
             <span class="c1"># Apply scaling to the new data points</span>
             <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sc</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scales</span><span class="p">):</span>
-                <span class="n">data_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">&#39;direct&#39;</span><span class="p">](</span>
+                <span class="n">data_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scale_funcs</span><span class="p">[</span><span class="n">sc</span><span class="p">][</span><span class="s1">'direct'</span><span class="p">](</span>
                     <span class="n">data_points</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
 
         <span class="c1"># Check for dimensionality match</span>
         <span class="k">if</span> <span class="n">data_points</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;Dimensionality of data points does not match that of the original data.&quot;</span><span class="p">)</span>
+                <span class="s2">"Dimensionality of data points does not match that of the original data."</span><span class="p">)</span>
 
         <span class="c1"># Compute distances from each new data point to all existing data points</span>
         <span class="n">distances</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span>
@@ -1069,8 +1069,8 @@
 
 <div class="viewcode-block" id="DBSCANClustering.reorder_clusters">
 <a class="viewcode-back" href="../../source/hari_plotter.cluster.html#hari_plotter.cluster.DBSCANClustering.reorder_clusters">[docs]</a>
-    <span class="k">def</span> <span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reorder_clusters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_order</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]):</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Reorders clusters and associated information based on a new order.</span>
 
 <span class="sd">        Args:</span>
@@ -1078,12 +1078,12 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If new_order does not contain all existing cluster indices.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">unique_labels</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cluster_indexes</span><span class="p">)</span>
         <span class="n">unique_labels</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Remove noise label</span>
         <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">new_order</span><span class="p">)</span> <span class="o">!=</span> <span class="n">unique_labels</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;New order must contain all existing cluster indices.&quot;</span><span class="p">)</span>
+                <span class="s2">"New order must contain all existing cluster indices."</span><span class="p">)</span>
 
         <span class="c1"># Create a mapping from old to new labels</span>
         <span class="n">label_mapping</span> <span class="o">=</span> <span class="p">{</span><span class="n">old</span><span class="p">:</span> <span class="n">new</span> <span class="k">for</span> <span class="n">new</span><span class="p">,</span> <span class="n">old</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">new_order</span><span class="p">)}</span>

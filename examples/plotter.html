@@ -5,7 +5,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plotter &mdash; Hari Plotter  documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -19,12 +19,12 @@
         <script src="../_static/doctools.js?v=9a2dae69"></script>
         <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
         <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script data-token="331500e7c2214c4ca74b6dfb20de8af5" defer="defer" src="https://antics-api.turtletech.us/antics.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="hari_plotter" href="../source/modules.html" />
     <link rel="prev" title="Graph" href="graph.html" /> 
-  <script defer src="https://antics-api.turtletech.us/antics.js" data-token="331500e7c2214c4ca74b6dfb20de8af5"></script>
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -84,40 +84,40 @@
              
   <section id="plotter">
 <h1>Plotter<a class="headerlink" href="#plotter" title="Link to this heading"></a></h1>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">hari_plotter</span> <span class="kn">import</span> <span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hari_plotter</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Simulation</span><span class="p">,</span>
     <span class="n">Interface</span><span class="p">,</span>
     <span class="n">Plotter</span><span class="p">,</span>
     <span class="n">Clustering</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 </pre></div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">&quot;save_dir&quot;</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">"save_dir"</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Clustering</span><span class="o">.</span><span class="n">available_clustering_methods</span><span class="p">()</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">&#39;Interval Clustering&#39;</span><span class="p">,</span> <span class="s1">&#39;K-Means Clustering&#39;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="s1">'Interval Clustering'</span><span class="p">,</span> <span class="s1">'K-Means Clustering'</span><span class="p">]</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;clustering_method&quot;</span><span class="p">:</span> <span class="s2">&quot;K-Means Clustering&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;clustering_parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Opinion&quot;</span><span class="p">,</span> <span class="s2">&quot;Neighbor mean opinion&quot;</span><span class="p">],</span>
-    <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Tanh&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanh&quot;</span><span class="p">],</span>
-    <span class="s2">&quot;n_clusters&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">"clustering_method"</span><span class="p">:</span> <span class="s2">"K-Means Clustering"</span><span class="p">,</span>
+    <span class="s2">"clustering_parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Opinion"</span><span class="p">,</span> <span class="s2">"Neighbor mean opinion"</span><span class="p">],</span>
+    <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Tanh"</span><span class="p">,</span> <span class="s2">"Tanh"</span><span class="p">],</span>
+    <span class="s2">"n_clusters"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">from_dir</span><span class="p">(</span><span class="s2">&quot;big_test&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">S</span> <span class="o">=</span> <span class="n">Simulation</span><span class="o">.</span><span class="n">from_dir</span><span class="p">(</span><span class="s2">"big_test"</span><span class="p">)</span>
 <span class="n">S</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">num_intervals</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">interval_size</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">S</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">ActivityDrivenModel</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;dt&#39;</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span> <span class="s1">&#39;m&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">&#39;eps&#39;</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span> <span class="s1">&#39;gamma&#39;</span><span class="p">:</span> <span class="mf">2.1</span><span class="p">,</span> <span class="s1">&#39;reciprocity&#39;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s1">&#39;homophily&#39;</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span> <span class="s1">&#39;alpha&#39;</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span> <span class="s1">&#39;K&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">}),</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;simulation&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;rng_seed&#39;</span><span class="p">:</span> <span class="mi">12345678019</span><span class="p">},</span> <span class="s1">&#39;model&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;max_iterations&#39;</span><span class="p">:</span> <span class="mi">2000</span><span class="p">},</span> <span class="s1">&#39;network&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;number_of_agents&#39;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s1">&#39;connections_per_agent&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">}},</span> <span class="n">dynamics</span><span class="o">=&lt;</span><span class="n">HariDynamics</span> <span class="nb">object</span> <span class="k">with</span> <span class="mi">3</span> <span class="n">LazyHariGraphs</span> <span class="p">(</span><span class="mi">0</span> <span class="n">initialized</span><span class="p">)</span><span class="o">&gt;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Simulation</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="n">ActivityDrivenModel</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s1">'dt'</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span> <span class="s1">'m'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'eps'</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span> <span class="s1">'gamma'</span><span class="p">:</span> <span class="mf">2.1</span><span class="p">,</span> <span class="s1">'reciprocity'</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s1">'homophily'</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span> <span class="s1">'alpha'</span><span class="p">:</span> <span class="mf">3.0</span><span class="p">,</span> <span class="s1">'K'</span><span class="p">:</span> <span class="mi">3</span><span class="p">}),</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s1">'simulation'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'rng_seed'</span><span class="p">:</span> <span class="mi">12345678019</span><span class="p">},</span> <span class="s1">'model'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'max_iterations'</span><span class="p">:</span> <span class="mi">2000</span><span class="p">},</span> <span class="s1">'network'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'number_of_agents'</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s1">'connections_per_agent'</span><span class="p">:</span> <span class="mi">10</span><span class="p">}},</span> <span class="n">dynamics</span><span class="o">=&lt;</span><span class="n">HariDynamics</span> <span class="nb">object</span> <span class="k">with</span> <span class="mi">3</span> <span class="n">LazyHariGraphs</span> <span class="p">(</span><span class="mi">0</span> <span class="n">initialized</span><span class="p">)</span><span class="o">&gt;</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">interface</span> <span class="o">=</span> <span class="n">Interface</span><span class="o">.</span><span class="n">create_interface</span><span class="p">(</span><span class="n">S</span><span class="p">)</span>
@@ -126,9 +126,9 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">interface</span><span class="o">.</span><span class="n">cluster_tracker</span><span class="o">.</span><span class="n">track_clusters</span><span class="p">(</span><span class="n">cl</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span><span class="mi">0</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Cluster 0&#39;</span><span class="p">:</span> <span class="s1">&#39;Cluster 1&#39;</span><span class="p">,</span> <span class="s1">&#39;Cluster 1&#39;</span><span class="p">:</span> <span class="s1">&#39;Cluster 0&#39;</span><span class="p">},</span>
-  <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Cluster 0&#39;</span><span class="p">:</span> <span class="s1">&#39;Cluster 1&#39;</span><span class="p">,</span> <span class="s1">&#39;Cluster 1&#39;</span><span class="p">:</span> <span class="s1">&#39;Cluster 0&#39;</span><span class="p">},</span>
-  <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Cluster 0&#39;</span><span class="p">:</span> <span class="s1">&#39;Cluster 0&#39;</span><span class="p">,</span> <span class="s1">&#39;Cluster 1&#39;</span><span class="p">:</span> <span class="s1">&#39;Cluster 1&#39;</span><span class="p">}}]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span><span class="mi">0</span><span class="p">:</span> <span class="p">{</span><span class="s1">'Cluster 0'</span><span class="p">:</span> <span class="s1">'Cluster 1'</span><span class="p">,</span> <span class="s1">'Cluster 1'</span><span class="p">:</span> <span class="s1">'Cluster 0'</span><span class="p">},</span>
+  <span class="mi">1</span><span class="p">:</span> <span class="p">{</span><span class="s1">'Cluster 0'</span><span class="p">:</span> <span class="s1">'Cluster 1'</span><span class="p">,</span> <span class="s1">'Cluster 1'</span><span class="p">:</span> <span class="s1">'Cluster 0'</span><span class="p">},</span>
+  <span class="mi">2</span><span class="p">:</span> <span class="p">{</span><span class="s1">'Cluster 0'</span><span class="p">:</span> <span class="s1">'Cluster 0'</span><span class="p">,</span> <span class="s1">'Cluster 1'</span><span class="p">:</span> <span class="s1">'Cluster 1'</span><span class="p">}}]</span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plotter</span> <span class="o">=</span> <span class="n">Plotter</span><span class="p">(</span><span class="n">interface</span><span class="p">)</span>
@@ -151,36 +151,36 @@
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Static: Time line&quot;</span><span class="p">,</span>
+    <span class="s2">"Static: Time line"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">],</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Time"</span><span class="p">,</span> <span class="s2">"Opinion"</span><span class="p">],</span>
     <span class="p">},</span>
     <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">col</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Static: Time line&quot;</span><span class="p">,</span>
+    <span class="s2">"Static: Time line"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">],</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Time"</span><span class="p">,</span> <span class="s2">"Opinion"</span><span class="p">],</span>
     <span class="p">},</span>
     <span class="n">row</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
     <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Static: Clustering Line&quot;</span><span class="p">,</span>
+    <span class="s2">"Static: Clustering Line"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Linear&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanh&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
-        <span class="s2">&quot;show_legend&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="s2">&quot;Cluster Parameter Color&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;settings&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
-                <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;group_number&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-                <span class="s2">&quot;None Color&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">,</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="s2">"Tanh"</span><span class="p">],</span>
+        <span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
+        <span class="s2">"show_legend"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"color"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"Cluster Parameter Color"</span><span class="p">,</span>
+            <span class="s2">"settings"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
+                <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">,</span>
+                <span class="s2">"group_number"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"None Color"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">},</span>
     <span class="p">},</span>
@@ -189,19 +189,19 @@
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Static: Clustering Range&quot;</span><span class="p">,</span>
+    <span class="s2">"Static: Clustering Range"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;range_parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion Standard Deviation&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Linear&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanh&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="s2">&quot;Cluster Parameter Color&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;settings&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
-                <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;group_number&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-                <span class="s2">&quot;None Color&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">,</span>
+        <span class="s2">"range_parameter"</span><span class="p">:</span> <span class="s2">"Opinion Standard Deviation"</span><span class="p">,</span>
+        <span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="s2">"Tanh"</span><span class="p">],</span>
+        <span class="s2">"color"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"Cluster Parameter Color"</span><span class="p">,</span>
+            <span class="s2">"settings"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
+                <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">,</span>
+                <span class="s2">"group_number"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"None Color"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">},</span>
     <span class="p">},</span>
@@ -210,37 +210,37 @@
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Histogram&quot;</span><span class="p">,</span>
+    <span class="s2">"Histogram"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;show_x_label&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Tanh&quot;</span><span class="p">,</span> <span class="s2">&quot;Linear&quot;</span><span class="p">],</span>
+        <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">,</span>
+        <span class="s2">"show_x_label"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Tanh"</span><span class="p">,</span> <span class="s2">"Linear"</span><span class="p">],</span>
     <span class="p">},</span>
     <span class="n">row</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
     <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Histogram&quot;</span><span class="p">,</span>
+    <span class="s2">"Histogram"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Neighbor mean opinion&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;rotated&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s2">&quot;show_y_label&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Linear&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanh&quot;</span><span class="p">],</span>
+        <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Neighbor mean opinion"</span><span class="p">,</span>
+        <span class="s2">"rotated"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"show_y_label"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="s2">"Tanh"</span><span class="p">],</span>
     <span class="p">},</span>
     <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">col</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Clustering: Fill&quot;</span><span class="p">,</span>
+    <span class="s2">"Clustering: Fill"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Opinion&quot;</span><span class="p">,</span> <span class="s2">&quot;Neighbor mean opinion&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Tanh&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanh&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;fill_color&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="s2">&quot;Cluster Parameter Color&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;settings&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span> <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">},</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Opinion"</span><span class="p">,</span> <span class="s2">"Neighbor mean opinion"</span><span class="p">],</span>
+        <span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Tanh"</span><span class="p">,</span> <span class="s2">"Tanh"</span><span class="p">],</span>
+        <span class="s2">"fill_color"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"Cluster Parameter Color"</span><span class="p">,</span>
+            <span class="s2">"settings"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span> <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">},</span>
         <span class="p">},</span>
     <span class="p">},</span>
     <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
@@ -248,32 +248,32 @@
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Scatter&quot;</span><span class="p">,</span>
+    <span class="s2">"Scatter"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Opinion&quot;</span><span class="p">,</span> <span class="s2">&quot;Neighbor mean opinion&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Tanh&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanh&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="s2">&quot;Cluster Parameter Color&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;settings&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span> <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">},</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Opinion"</span><span class="p">,</span> <span class="s2">"Neighbor mean opinion"</span><span class="p">],</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Tanh"</span><span class="p">,</span> <span class="s2">"Tanh"</span><span class="p">],</span>
+        <span class="s2">"color"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"Cluster Parameter Color"</span><span class="p">,</span>
+            <span class="s2">"settings"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span> <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">},</span>
         <span class="p">},</span>
-        <span class="s2">&quot;marker&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="s2">&quot;Cluster Marker&quot;</span><span class="p">,</span> <span class="s2">&quot;settings&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">}},</span>
+        <span class="s2">"marker"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"Cluster Marker"</span><span class="p">,</span> <span class="s2">"settings"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">}},</span>
     <span class="p">},</span>
     <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="n">col</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Static: Node lines&quot;</span><span class="p">,</span>
+    <span class="s2">"Static: Node lines"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Time&quot;</span><span class="p">,</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Linear&quot;</span><span class="p">,</span> <span class="s2">&quot;Tanh&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="s2">&quot;Cluster Parameter Color&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;settings&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;clustering_settings&quot;</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
-                <span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;group_number&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-                <span class="s2">&quot;None Color&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Time"</span><span class="p">,</span> <span class="s2">"Opinion"</span><span class="p">],</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="s2">"Tanh"</span><span class="p">],</span>
+        <span class="s2">"color"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"Cluster Parameter Color"</span><span class="p">,</span>
+            <span class="s2">"settings"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"clustering_settings"</span><span class="p">:</span> <span class="n">cl</span><span class="p">,</span>
+                <span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion"</span><span class="p">,</span>
+                <span class="s2">"group_number"</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
+                <span class="s2">"None Color"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">},</span>
     <span class="p">},</span>
@@ -282,14 +282,14 @@
 <span class="p">)</span>
 
 <span class="n">plotter</span><span class="o">.</span><span class="n">add_plot</span><span class="p">(</span>
-    <span class="s2">&quot;Scatter&quot;</span><span class="p">,</span>
+    <span class="s2">"Scatter"</span><span class="p">,</span>
     <span class="p">{</span>
-        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Opinion&quot;</span><span class="p">,</span> <span class="s2">&quot;Activity&quot;</span><span class="p">],</span>
-        <span class="c1"># &quot;marker&quot;: &quot;x&quot;,</span>
-        <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;Linear&quot;</span><span class="p">,</span> <span class="s2">&quot;Linear&quot;</span><span class="p">],</span>
-        <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;mode&quot;</span><span class="p">:</span> <span class="s2">&quot;Parameter Colormap&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;settings&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;parameter&quot;</span><span class="p">:</span> <span class="s2">&quot;Opinion density&quot;</span><span class="p">,</span> <span class="s2">&quot;scale&quot;</span><span class="p">:</span> <span class="p">(</span><span class="s2">&quot;Linear&quot;</span><span class="p">,)},</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Opinion"</span><span class="p">,</span> <span class="s2">"Activity"</span><span class="p">],</span>
+        <span class="c1"># "marker": "x",</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="s2">"Linear"</span><span class="p">],</span>
+        <span class="s2">"color"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"mode"</span><span class="p">:</span> <span class="s2">"Parameter Colormap"</span><span class="p">,</span>
+            <span class="s2">"settings"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"parameter"</span><span class="p">:</span> <span class="s2">"Opinion density"</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Linear"</span><span class="p">,)},</span>
         <span class="p">},</span>
     <span class="p">},</span>
     <span class="n">row</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
@@ -306,7 +306,7 @@
 <span class="p">]</span>
 <span class="c1"># plotter.size_ratios = [[4, 1], [1, 4, 4]]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">==========&quot;</span><span class="p">,</span> <span class="n">plotter</span><span class="o">.</span><span class="n">info</span><span class="p">(),</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">==========&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=========="</span><span class="p">,</span> <span class="n">plotter</span><span class="o">.</span><span class="n">info</span><span class="p">(),</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">=========="</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">==========</span> 
@@ -347,9 +347,9 @@
 <p><img alt="png" src="../_images/plotter_11_1.png" /></p>
 <p><img alt="png" src="../_images/plotter_11_2.png" /></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_dynamics</span><span class="p">(</span>
-    <span class="n">mode</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;show&quot;</span><span class="p">,</span> <span class="s2">&quot;save&quot;</span><span class="p">,</span> <span class="s2">&quot;gif&quot;</span><span class="p">,</span> <span class="s2">&quot;mp4&quot;</span><span class="p">],</span>
-    <span class="n">save_dir</span><span class="o">=</span><span class="s2">&quot;save_dir&quot;</span><span class="p">,</span>
-    <span class="n">animation_path</span><span class="o">=</span><span class="s2">&quot;save_dir/animation&quot;</span><span class="p">,</span>
+    <span class="n">mode</span><span class="o">=</span><span class="p">[</span><span class="s2">"show"</span><span class="p">,</span> <span class="s2">"save"</span><span class="p">,</span> <span class="s2">"gif"</span><span class="p">,</span> <span class="s2">"mp4"</span><span class="p">],</span>
+    <span class="n">save_dir</span><span class="o">=</span><span class="s2">"save_dir"</span><span class="p">,</span>
+    <span class="n">animation_path</span><span class="o">=</span><span class="s2">"save_dir/animation"</span><span class="p">,</span>
 <span class="p">)</span>
 </pre></div>
 </div>
