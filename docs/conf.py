@@ -31,6 +31,12 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**.ipynb_checkpoints']
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
+html_js_files = [
+    (
+        "https://antics-api.turtletech.us/antics.js",
+        {"defer": "defer", "data-token": "331500e7c2214c4ca74b6dfb20de8af5"},
+    ),
+]
 
 # -- Path setup --------------------------------------------------------------
 sys.path.insert(0, os.path.abspath('../hari_plotter'))
