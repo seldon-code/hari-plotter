@@ -1,13 +1,17 @@
-.. Hari Plotter documentation master file, created by
-   sphinx-quickstart on Fri May 31 12:51:57 2024.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
-
-Welcome to Hari Plotter's documentation!
-========================================
+Hari Plotter
+============
 
 .. image:: ../res/logo_text.png
    :align: center
+   :alt: Hari Plotter
+
+Use Hari Plotter to examine the output of a Seldon simulation.
+The :doc:`graph example <examples/graph>` starts with the connections
+between nodes. The :doc:`plotting example <examples/plotter>` shows how
+to put several views of a run in one figure.
+
+To run a simulation from Python, see
+`PySeldonlib <https://seldon-code.github.io/pyseldonlib/>`_.
 
 .. toctree::
    :maxdepth: 4
@@ -19,7 +23,7 @@ Welcome to Hari Plotter's documentation!
 
 
 Indices and tables
-==================
+------------------
 
 * :ref:`genindex`
 * :ref:`modindex`

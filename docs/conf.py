@@ -31,6 +31,10 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**.ipynb_checkpoints']
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
+sys.path.insert(0, os.path.abspath("."))
+extensions.append("manual_metadata")
+html_baseurl = "https://seldon-code.github.io/hari-plotter/"
+html_extra_path = ["robots.txt", "llms.txt"]
 html_js_files = [
     (
         "https://antics-api.turtletech.us/antics.js",
