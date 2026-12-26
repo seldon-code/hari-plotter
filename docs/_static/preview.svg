@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">Hari Plotter</title>
+  <desc id="desc">Explore a Seldon simulation in Python. Plot how opinions change over time and compare the groups that form in the network.</desc>
+  <rect width="1200" height="630" fill="#132137"/>
+  <path d="M712 0h488v630H712z" fill="#ffb586"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#faf7ed">
+    <text x="62" y="90" fill="#ffb586" font-size="22" font-weight="bold" letter-spacing="4">SELDON</text>
+    <text x="56" y="285" font-weight="bold" font-size="76" letter-spacing="-3">Hari Plotter</text>
+    <text x="61" y="407" font-size="35">Opinion dynamics</text>
+    <text x="61" y="455" font-size="35">in graphs and plots</text>
+    <path d="M62 533h585" stroke="#6b7889"/>
+    <text x="62" y="579" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffb586">seldon-code.github.io/hari-plotter</text>
+  </g>
+  <g transform="translate(780 140)">
+    <path d="M15 8L15 342" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M10 15L340 15" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M95 8L95 342" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M10 95L340 95" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M175 8L175 342" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M10 175L340 175" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M255 8L255 342" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M10 255L340 255" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M335 8L335 342" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M10 335L340 335" stroke="#fffbef" stroke-width="1.7" fill="none"/>
+    <path d="M10 12L31 23.5L52 32.2L73 40.9L94 49.5L115 57.8L136 65.6L157 72.9L178 79.6L199 85.8L220 91.5L241 96.8L262 101.6L283 106.2L304 110.4L325 114.3L346 117.9" fill="none" stroke-width="5" stroke="#132137" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="12" r="8" fill="#132137"/>
+    <path d="M10 58L31 58.3L52 66.9L73 75.4L94 82.7L115 89L136 94.6L157 99.7L178 104.3L199 108.6L220 112.6L241 116.3L262 119.7L283 123L304 126L325 128.7L346 131.4" fill="none" stroke-width="5" stroke="#132137" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="58" r="8" fill="#132137"/>
+    <path d="M10 105L31 127.5L52 135.6L73 139.2L94 141.2L115 142.7L136 143.9L157 145.1L178 146.2L199 147.4L220 148.5L241 149.6L262 150.7L283 151.7L304 152.7L325 153.7L346 154.6" fill="none" stroke-width="5" stroke="#132137" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="105" r="8" fill="#132137"/>
+    <path d="M10 242L31 229L52 218.8L73 211.2L94 205.6L115 201.3L136 197.9L157 195.1L178 192.7L199 190.7L220 188.9L241 187.2L262 185.8L283 184.5L304 183.3L325 182.2L346 181.1" fill="none" stroke-width="5" stroke="#8a2937" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="242" r="8" fill="#8a2937"/>
+    <path d="M10 327L31 289.5L52 271.6L73 260.7L94 252.8L115 246.4L136 240.7L157 235.6L178 231L199 226.7L220 222.7L241 219L262 215.6L283 212.4L304 209.4L325 206.6L346 204" fill="none" stroke-width="5" stroke="#8a2937" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="327" r="8" fill="#8a2937"/>
+    <path d="M10 262L31 278.3L52 281.1L73 278.7L94 274.2L115 268.9L136 263.2L157 257.6L178 252.1L199 246.8L220 241.8L241 237L262 232.5L283 228.3L304 224.3L325 220.6L346 217.1" fill="none" stroke-width="5" stroke="#8a2937" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="262" r="8" fill="#8a2937"/>
+
+  </g>
+</svg>

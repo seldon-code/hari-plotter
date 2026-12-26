@@ -1,0 +1,12 @@
+# Hari Plotter
+
+> Explore a Seldon simulation in Python. Plot how opinions change over time and compare the groups that form in the network.
+
+## Manual
+
+- [Overview](https://seldon-code.github.io/hari-plotter/)
+- [Installation](https://seldon-code.github.io/hari-plotter/installation.html)
+- [Graph example](https://seldon-code.github.io/hari-plotter/examples/graph.html)
+- [Plotting example](https://seldon-code.github.io/hari-plotter/examples/plotter.html)
+- [API reference](https://seldon-code.github.io/hari-plotter/source/modules.html)
+- [Source](https://github.com/seldon-code/hari-plotter)
