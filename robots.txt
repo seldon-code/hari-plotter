@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seldon-code.github.io/hari-plotter/sitemap.xml
