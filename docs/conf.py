@@ -26,7 +26,7 @@ extensions = [
 
 autosummary_generate = True
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**.ipynb_checkpoints']
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**.ipynb_checkpoints', '.well-known']
 
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'sphinx_rtd_theme'
@@ -36,6 +36,7 @@ extensions.append("manual_metadata")
 html_baseurl = "https://seldon-code.github.io/hari-plotter/"
 html_extra_path = ["robots.txt", "llms.txt"]
 html_js_files = [
+    ("webmcp.js", {"defer": "defer"}),
     (
         "https://antics-api.turtletech.us/antics.js",
         {"defer": "defer", "data-token": "331500e7c2214c4ca74b6dfb20de8af5"},
@@ -50,6 +51,7 @@ sys.path.insert(0, os.path.abspath('../hari_plotter'))
 
 # If you want to allow errors in notebooks to not stop the build
 nbsphinx_allow_errors = True
+nbsphinx_requirejs_path = ""
 
 
 def run_apidoc(_):
