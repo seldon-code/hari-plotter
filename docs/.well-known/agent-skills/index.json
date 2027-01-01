@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "hari-plotter",
+      "type": "skill-md",
+      "description": "Python documentation for exploring Seldon opinion-dynamics simulations and plotting network trajectories.",
+      "url": "https://seldon-code.github.io/hari-plotter/.well-known/agent-skills/hari-plotter/SKILL.md",
+      "digest": "sha256:830b71b70f5e9f16dc6ec7b696ac0d6b4759fc5c4be2f1d676491fb42db00905"
+    }
+  ]
+}

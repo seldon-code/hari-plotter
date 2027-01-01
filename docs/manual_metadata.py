@@ -3,6 +3,7 @@
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -56,7 +57,11 @@ def describe(app, pagename, templatename, context, doctree):
         "twitter:description": summary,
         "twitter:image": PREVIEW,
     }
-    tags = [context.get("metatags", "")]
+    tags = [
+        context.get("metatags", ""),
+        '<meta name="color-scheme" content="light dark">',
+        '<link rel="service-doc" href="https://seldon-code.github.io/hari-plotter/llms.txt">',
+    ]
     for key, value in fields.items():
         attr = "property" if key.startswith("og:") else "name"
         tags.append(f'<meta {attr}="{key}" content="{html.escape(value, quote=True)}">')
@@ -87,6 +92,10 @@ def sitemap(app, exception):
     ET.ElementTree(tree).write(
         Path(app.outdir) / "sitemap.xml", encoding="utf-8", xml_declaration=True
     )
+    wk_src = Path(app.confdir) / ".well-known"
+    if wk_src.is_dir():
+        shutil.copytree(wk_src, Path(app.outdir) / ".well-known", dirs_exist_ok=True)
+    (Path(app.outdir) / ".nojekyll").touch()
 
 
 def setup(app):
